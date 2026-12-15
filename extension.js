@@ -11,6 +11,7 @@ const UUID = 'screen-timeout@zorin.local';
 const SESSION_SCHEMA = 'org.gnome.desktop.session';
 const SCREENSAVER_SCHEMA = 'org.gnome.desktop.screensaver';
 const POWER_SCHEMA = 'org.gnome.settings-daemon.plugins.power';
+const OWN_SCHEMA = 'org.gnome.shell.extensions.screen-timeout';
 
 const locale = (GLib.getenv('LC_ALL') ||
     GLib.getenv('LC_MESSAGES') ||
@@ -127,13 +128,16 @@ class ScreenTimeoutToggle extends QuickMenuToggle {
         this._sessionSettings = new Gio.Settings({schema_id: SESSION_SCHEMA});
         this._screensaverSettings = new Gio.Settings({schema_id: SCREENSAVER_SCHEMA});
         this._powerSettings = new Gio.Settings({schema_id: POWER_SCHEMA});
-        this._lastConfiguredDelay = 7200;
+        this._ownSettings = new Gio.Settings({schema_id: OWN_SCHEMA});
+        this._lastConfiguredDelay =
+            this._ownSettings.get_uint('last-delay') || 7200;
         this._idleSignalId = 0;
         this._lockSignalId = 0;
         this._powerSignalIds = [];
         this._optionItems = new Map();
         this._actionItems = new Map();
-        this._lastActionMode = 'screen';
+        this._lastActionMode =
+            this._ownSettings.get_string('action-mode') || 'screen';
 
         this.menu.setHeader(
             'preferences-desktop-screensaver-symbolic',
@@ -271,6 +275,8 @@ class ScreenTimeoutToggle extends QuickMenuToggle {
     _setIdleDelay(seconds) {
         if (seconds > 0)
             this._lastConfiguredDelay = seconds;
+        if (seconds > 0)
+            this._ownSettings.set_uint('last-delay', seconds);
         this._sessionSettings.set_uint('idle-delay', seconds);
 
         // Si la acción seleccionada es hibernar, ambas fuentes de energía usan
@@ -285,8 +291,10 @@ class ScreenTimeoutToggle extends QuickMenuToggle {
 
     _syncIdleDelay() {
         const seconds = this._sessionSettings.get_uint('idle-delay');
-        if (seconds > 0)
+        if (seconds > 0) {
             this._lastConfiguredDelay = seconds;
+            this._ownSettings.set_uint('last-delay', seconds);
+        }
 
         this.checked = seconds > 0;
         this.subtitle = formatIdleDelay(seconds);
@@ -332,6 +340,7 @@ class ScreenTimeoutToggle extends QuickMenuToggle {
 
     _setActionMode(mode) {
         this._lastActionMode = mode;
+        this._ownSettings.set_string('action-mode', mode);
 
         if (mode === 'lock') {
             this._setPowerType('nothing');
@@ -372,6 +381,7 @@ class ScreenTimeoutToggle extends QuickMenuToggle {
     _syncActionMode() {
         const mode = this._getActionMode();
         this._lastActionMode = mode;
+        this._ownSettings.set_string('action-mode', mode);
 
         if (this._lockItem &&
             this._lockItem.state !== (mode === 'lock' || mode === 'hibernate')) {
@@ -412,6 +422,7 @@ class ScreenTimeoutToggle extends QuickMenuToggle {
         this._sessionSettings = null;
         this._screensaverSettings = null;
         this._powerSettings = null;
+        this._ownSettings = null;
         super.destroy();
     }
 });

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.screen-timeout"
+          path="/org/gnome/shell/extensions/screen-timeout/">
+    <key name="last-delay" type="u">
+      <default>7200</default>
+      <summary>Last configured screen timeout</summary>
+      <description>Remembers the last positive idle delay selected in Quick Settings.</description>
+    </key>
+    <key name="action-mode" type="s">
+      <default>'screen'</default>
+      <summary>Inactive screen action</summary>
+      <description>Remembers whether the chosen action is screen only, lock, or hibernate.</description>
+    </key>
+  </schema>
+</schemalist>

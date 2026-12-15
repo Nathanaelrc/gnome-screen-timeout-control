@@ -70,7 +70,7 @@ gnome-extensions info screen-timeout@zorin.local
 
 ## GNOME settings used
 
-The extension reads and updates:
+The extension includes a valid extension-owned GSettings schema for its UI preferences. It reads and updates these existing GNOME system settings:
 
 - `org.gnome.desktop.session idle-delay`
 - `org.gnome.desktop.screensaver lock-enabled`
@@ -78,6 +78,11 @@ The extension reads and updates:
 - `org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type`
 - `org.gnome.settings-daemon.plugins.power sleep-inactive-battery-timeout`
 - `org.gnome.settings-daemon.plugins.power sleep-inactive-battery-type`
+
+The extension schema is:
+
+- `org.gnome.shell.extensions.screen-timeout`
+- `/org/gnome/shell/extensions/screen-timeout/`
 
 ## Package
 

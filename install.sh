@@ -23,6 +23,7 @@ install -m 0644 "$SOURCE_DIR/extension.js" "$STAGING_DIR/extension.js"
 mkdir -p "$STAGING_DIR/schemas"
 install -m 0644 "$SOURCE_DIR/schemas/org.gnome.shell.extensions.screen-timeout.gschema.xml" \
     "$STAGING_DIR/schemas/org.gnome.shell.extensions.screen-timeout.gschema.xml"
+glib-compile-schemas "$STAGING_DIR/schemas"
 
 echo "Creando paquete ZIP limpio..."
 gnome-extensions pack --force --out-dir "$SCRIPT_DIR" "$STAGING_DIR"

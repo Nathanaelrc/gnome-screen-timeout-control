@@ -3,7 +3,7 @@
   "name": "Screen Timeout Control",
   "description": "Control bilingüe (ES/EN) de apagado de pantalla, bloqueo e hibernación en GNOME (45 a 51).",
   "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
-  "version": 3,
+  "version": 4,
   "settings-schema": "org.gnome.shell.extensions.screen-timeout",
   "url": "https://github.com/Nathanaelrc/gnome-screen-timeout-control"
 }
